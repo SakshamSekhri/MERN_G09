@@ -12,16 +12,20 @@
 
         console.log("1. Checking Seat Availability...");
 
+        let seatsAvailable = true;
+
         let booking = new Promise(function(resolve, reject) {
 
             setTimeout(function() {
 
-                let seatsAvailable = true;
-
                 if (seatsAvailable) {
-                    resolve("1. Seats Available");
+
+                    resolve("2. Seats are Available");
+
                 } else {
-                    reject("No Seats Available");
+
+                    reject("No Seats Available.");
+
                 }
 
             }, 2000);
@@ -30,7 +34,6 @@
 
 
         // Promise Chaining
-
         booking
 
             // First .then()
@@ -38,7 +41,18 @@
 
                 console.log(message);
 
-                return "2. Payment Processed Successfully";
+                // Process Payment
+                return new Promise(function(resolve, reject) {
+
+                    setTimeout(function() {
+
+                        console.log("3. Processing Payment...");
+
+                        resolve("4. Payment Successful");
+
+                    }, 2000);
+
+                });
 
             })
 
@@ -48,7 +62,16 @@
 
                 console.log(message);
 
-                return "3. Booking Confirmed Successfully";
+                // Confirm Booking
+                return new Promise(function(resolve, reject) {
+
+                    setTimeout(function() {
+
+                        resolve("5. Booking Confirmed");
+
+                    }, 2000);
+
+                });
 
             })
 
@@ -58,7 +81,16 @@
 
                 console.log(message);
 
-                return "4. Movie Ticket Generated";
+                // Generate Ticket
+                return new Promise(function(resolve, reject) {
+
+                    setTimeout(function() {
+
+                        resolve("6. Movie Ticket Generated");
+
+                    }, 2000);
+
+                });
 
             })
 
@@ -68,7 +100,7 @@
 
                 console.log(message);
 
-                console.log("Movie Ticket Booking Completed!");
+                console.log("7. Enjoy Your Movie!");
 
             })
 
